@@ -1,10 +1,13 @@
-const CustomAPIError = require('../errors/custom-error');
+const { CustomAPIError } = require("../errors");
+const { StatusCodes } = require("http-status-codes");
 
 const errorHandlerMiddleware = async (err, req, res, next) => {
-if(err instanceof CustomAPIError){
-  return res.status(err.statusCode).json({msg: err.message})
-}
-res.status(500).json({ msg: "something went wrong" });
+  if (err instanceof CustomAPIError) {
+    return res.status(err.statusCode).json({ msg: err.message });
+  }
+  res
+    .status(StatusCodes.INTERNAL_SERVER_ERROR)
+    .json({ msg: "something went wrong" });
 };
 
 module.exports = errorHandlerMiddleware;

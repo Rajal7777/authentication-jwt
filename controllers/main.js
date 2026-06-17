@@ -1,11 +1,11 @@
-const CustomAPiError = require("../errors/bad-request");
+const {BadRequestError} = require("../errors");
 const jwt = require("jsonwebtoken");
 
 const login = (req, res) => {
   const { username, password } = req.body;
 
   if (!username || !password) {
-    throw new CustomAPiError("Credentials must be provided");
+    throw new BadRequestError("Credentials must be provided");
   }
 
   const id = new Date().getDate();
