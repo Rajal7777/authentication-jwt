@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const NotFound = require("./middleware/not-found");
 const midlewareErrorhandler = require("./middleware/error-handler");
+const todo = require("./routes/todo");
 
 const app = express();
 
@@ -12,6 +13,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("hello");
 });
+
+app.use("/api/v1/todo", todo);
 
 app.use(NotFound);
 app.use(midlewareErrorhandler);
