@@ -1,5 +1,10 @@
-const middlewareErrorHanndler = async (err, req, res, next) => {
-  res.status(500).json({ msg: "something went wrong" });
+const CustomAPIError = require('../errors/custom-error');
+
+const errorHandlerMiddleware = async (err, req, res, next) => {
+if(err instanceof CustomAPIError){
+  return res.status(err.statusCode).json({msg: err.message})
+}
+res.status(500).json({ msg: "something went wrong" });
 };
 
-module.exports = middlewareErrorHanndler;
+module.exports = errorHandlerMiddleware;
