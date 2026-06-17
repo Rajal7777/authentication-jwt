@@ -1,11 +1,11 @@
-const jwt = require("jsonwebtoken");
 const CustomAPiError = require("../errors/bad-request");
+const jwt = require("jsonwebtoken");
 
 const login = (req, res) => {
   const { username, password } = req.body;
 
   if (!username || !password) {
-    throw new CustomAPiError("credintail must be provided");
+    throw new CustomAPiError("Credentials must be provided");
   }
 
   const id = new Date().getDate();
@@ -17,21 +17,13 @@ const login = (req, res) => {
 };
 
 const dashboard = async (req, res) => {
-  const authheader = req.headers.authorization;
-//   console.log(authheader);
+  console.log(req.user);
+  const luckyNumber = Math.floor(Math.random() * 100);
 
-  if (!authheader || !authheader.startsWith("bearer ")) {
-    throw new CustomAPiError("credential must be provided", 401);
-  }
-  const token = authheader.split(" ")[1];
-  console.log("token",token);
-
-  console.log(req.headers);
-  const luckNumber = Math.floor(Math.random() * 100);
-
-  res
-    .status(200)
-    .json({ msg: "Sucessful", secret: `your luck number is ${luckNumber}` });
+  res.status(200).json({
+    msg: `Successful username:${req.user.username}`,
+    secret: `your luck number is ${luckyNumber}`,
+  });
 };
 
 module.exports = { login, dashboard };
